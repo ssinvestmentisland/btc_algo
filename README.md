@@ -23,12 +23,21 @@ Open `http://localhost:3000` to view the live price dashboard. The page uses
 Server-Sent Events (SSE) to receive price and connection updates without
 polling.
 
+## Deploy to Vercel
+
+The `api/` directory contains Vercel Function handlers for `/api/events` and
+`/api/ltp`; the dashboard is served from `public/`. Set `DELTA_SYMBOL` in the
+Vercel project environment variables if you want a symbol other than `BTCUSD`.
+The SSE function opens one Delta WebSocket per connected browser and has a
+60-second maximum duration; the browser reconnects automatically.
+
 ## API
 
 - `GET /` serves the live dashboard.
 - `GET /api/ltp` returns the latest ticker, including `symbol`, `ltp`,
   `exchangeTimestamp`, and local `receivedAt`.
-- `GET /events` streams `status` and `price` events over SSE.
+- `GET /api/events` streams `status` and `price` events over SSE. The local
+  Express server also keeps `/events` as an alias.
 - `GET /health` reports whether the ticker WebSocket is connected.
 
 For example:

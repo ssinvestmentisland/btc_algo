@@ -214,7 +214,7 @@
       const priceElement = document.querySelector("#price");
       const symbolElement = document.querySelector("#symbol");
       const updatedAtElement = document.querySelector("#updated-at");
-      const events = new EventSource("/events");
+      const events = new EventSource("/api/events");
       let tickerConnected = false;
 
       function renderConnection() {

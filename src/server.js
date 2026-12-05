@@ -42,7 +42,7 @@ export function createApp({ symbol, state }) {
     });
   });
 
-  app.get("/events", (request, response) => {
+  app.get(["/events", "/api/events"], (request, response) => {
     response.set({
       "Cache-Control": "no-cache",
       Connection: "keep-alive",
