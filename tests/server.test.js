@@ -59,7 +59,13 @@ test("serves the live price dashboard", async () => {
       const response = await fetch(baseUrl);
       assert.equal(response.status, 200);
       assert.match(response.headers.get("content-type"), /text\/html/);
-      assert.match(await response.text(), /Bitcoin price/);
+      const html = await response.text();
+      assert.match(html, /Bitcoin price/);
+      assert.match(html, /src="\/app\.js"/);
+
+      const scriptResponse = await fetch(`${baseUrl}/app.js`);
+      assert.equal(scriptResponse.status, 200);
+      assert.match(await scriptResponse.text(), /document\.title = formatTabTitle/);
     },
   );
 });

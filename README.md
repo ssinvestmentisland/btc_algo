@@ -21,7 +21,8 @@ port 3000 by default; change `PORT` in `.env` to use another port.
 
 Open `http://localhost:3000` to view the live price dashboard. The page uses
 Server-Sent Events (SSE) to receive price and connection updates without
-polling.
+polling. The browser tab title also shows the latest price and an up/down arrow
+as the price changes.
 
 ## Deploy to Vercel
 

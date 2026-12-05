@@ -208,45 +208,6 @@
       </main>
     </div>
 
-    <script>
-      const connection = document.querySelector("#connection");
-      const connectionLabel = document.querySelector("#connection-label");
-      const priceElement = document.querySelector("#price");
-      const symbolElement = document.querySelector("#symbol");
-      const updatedAtElement = document.querySelector("#updated-at");
-      const events = new EventSource("/api/events");
-      let tickerConnected = false;
-
-      function renderConnection() {
-        const live = events.readyState === EventSource.OPEN && tickerConnected;
-        connection.classList.toggle("live", live);
-        connectionLabel.textContent = live
-          ? "Live · Delta connected"
-          : events.readyState === EventSource.CONNECTING
-            ? "Reconnecting"
-            : tickerConnected
-              ? "Connecting to stream"
-              : "Waiting for Delta";
-      }
-
-      events.addEventListener("status", (event) => {
-        const status = JSON.parse(event.data);
-        tickerConnected = status.tickerConnected;
-        if (status.symbol) symbolElement.textContent = status.symbol;
-        renderConnection();
-      });
-
-      events.addEventListener("price", (event) => {
-        const tick = JSON.parse(event.data);
-        symbolElement.textContent = tick.symbol;
-        priceElement.textContent = String(tick.ltp).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
-        updatedAtElement.textContent = tick.receivedAt
-          ? new Date(tick.receivedAt).toLocaleTimeString()
-          : "—";
-      });
-
-      events.onopen = renderConnection;
-      events.onerror = renderConnection;
-    </script>
+    <script type="module" src="/app.js"></script>
   </body>
 </html>
