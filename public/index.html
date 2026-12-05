@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#0b1016">
+    <title>BTC Algo · Live Price</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        background: #0b1016;
+        color: #eef3f8;
+        font-synthesis: none;
+        text-rendering: optimizeLegibility;
+      }
+
+      * { box-sizing: border-box; }
+
+      body {
+        min-height: 100vh;
+        margin: 0;
+        background:
+          radial-gradient(ellipse at 50% 42%, rgba(32, 113, 90, 0.13), transparent 48%),
+          #0b1016;
+      }
+
+      .shell {
+        width: min(100% - 40px, 1040px);
+        margin: 0 auto;
+      }
+
+      header {
+        height: 76px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        border-bottom: 1px solid #202a33;
+      }
+
+      .brand, .connection {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+
+      .brand-mark {
+        width: 34px;
+        height: 34px;
+        display: grid;
+        place-items: center;
+        border: 1px solid #395448;
+        border-radius: 10px;
+        color: #71e0ad;
+        font-weight: 700;
+      }
+
+      .brand-name { font-size: 14px; font-weight: 650; letter-spacing: 0.02em; }
+      .brand-subtitle { margin-top: 3px; color: #82909c; font-size: 11px; }
+
+      .connection {
+        gap: 8px;
+        color: #9eabb6;
+        font-size: 12px;
+      }
+
+      .dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: #d7a64e;
+        box-shadow: 0 0 12px rgba(215, 166, 78, 0.45);
+      }
+
+      .connection.live .dot {
+        background: #55d69a;
+        box-shadow: 0 0 12px rgba(85, 214, 154, 0.5);
+      }
+
+      main { padding: 92px 0 60px; }
+
+      .eyebrow {
+        margin: 0 0 12px;
+        color: #8997a3;
+        font-size: 11px;
+        font-weight: 650;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+      }
+
+      h1 {
+        margin: 0;
+        color: #f3f6f9;
+        font-size: clamp(36px, 6vw, 58px);
+        font-weight: 620;
+        letter-spacing: -0.045em;
+      }
+
+      .description {
+        margin: 12px 0 34px;
+        color: #8997a3;
+        font-size: 14px;
+      }
+
+      .price-card {
+        min-height: 260px;
+        padding: 30px;
+        border: 1px solid #26333c;
+        border-radius: 18px;
+        background: linear-gradient(140deg, rgba(21, 31, 39, 0.96), rgba(15, 23, 30, 0.96));
+        box-shadow: 0 24px 80px rgba(0, 0, 0, 0.22);
+      }
+
+      .pair-row, .meta-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+
+      .pair {
+        color: #e6edf2;
+        font-size: 14px;
+        font-weight: 650;
+        letter-spacing: 0.03em;
+      }
+
+      .market-tag {
+        padding: 6px 9px;
+        border: 1px solid #33443d;
+        border-radius: 6px;
+        color: #83dcb0;
+        font-size: 10px;
+        font-weight: 650;
+        letter-spacing: 0.09em;
+      }
+
+      .price {
+        overflow-wrap: anywhere;
+        margin: 38px 0 32px;
+        color: #f5f8fa;
+        font-size: clamp(38px, 8vw, 72px);
+        font-variant-numeric: tabular-nums;
+        font-weight: 560;
+        letter-spacing: -0.055em;
+        line-height: 1.05;
+      }
+
+      .meta-row {
+        padding-top: 18px;
+        border-top: 1px solid #26333c;
+        color: #84929d;
+        font-size: 12px;
+      }
+
+      .meta-value { color: #bbc5cd; font-variant-numeric: tabular-nums; }
+
+      footer {
+        margin-top: 22px;
+        color: #667580;
+        font-size: 11px;
+        line-height: 1.6;
+      }
+
+      @media (max-width: 560px) {
+        .shell { width: min(100% - 28px, 1040px); }
+        header { height: 68px; }
+        main { padding-top: 68px; }
+        .price-card { min-height: 230px; padding: 22px; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="shell">
+      <header>
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">Δ</div>
+          <div>
+            <div class="brand-name">BTC Algo</div>
+            <div class="brand-subtitle">Market data dashboard</div>
+          </div>
+        </div>
+        <div class="connection" id="connection" role="status" aria-live="polite">
+          <span class="dot" aria-hidden="true"></span>
+          <span id="connection-label">Connecting</span>
+        </div>
+      </header>
+
+      <main>
+        <p class="eyebrow">Delta Exchange · Live market feed</p>
+        <h1>Bitcoin price</h1>
+        <p class="description">Last traded price, streamed live from Delta Exchange.</p>
+
+        <section class="price-card" aria-label="Bitcoin last traded price">
+          <div class="pair-row">
+            <div class="pair" id="symbol">BTCUSD</div>
+            <div class="market-tag">LIVE TRADES</div>
+          </div>
+          <div class="price" id="price" aria-live="polite">Waiting for feed…</div>
+          <div class="meta-row">
+            <span>Last update</span>
+            <span class="meta-value" id="updated-at">—</span>
+          </div>
+        </section>
+
+        <footer>
+          Read-only market data. Prices are provided by Delta Exchange and may be delayed or unavailable during connection issues.
+        </footer>
+      </main>
+    </div>
+
+    <script>
+      const connection = document.querySelector("#connection");
+      const connectionLabel = document.querySelector("#connection-label");
+      const priceElement = document.querySelector("#price");
+      const symbolElement = document.querySelector("#symbol");
+      const updatedAtElement = document.querySelector("#updated-at");
+      const events = new EventSource("/events");
+      let tickerConnected = false;
+
+      function renderConnection() {
+        const live = events.readyState === EventSource.OPEN && tickerConnected;
+        connection.classList.toggle("live", live);
+        connectionLabel.textContent = live
+          ? "Live · Delta connected"
+          : events.readyState === EventSource.CONNECTING
+            ? "Reconnecting"
+            : tickerConnected
+              ? "Connecting to stream"
+              : "Waiting for Delta";
+      }
+
+      events.addEventListener("status", (event) => {
+        const status = JSON.parse(event.data);
+        tickerConnected = status.tickerConnected;
+        if (status.symbol) symbolElement.textContent = status.symbol;
+        renderConnection();
+      });
+
+      events.addEventListener("price", (event) => {
+        const tick = JSON.parse(event.data);
+        symbolElement.textContent = tick.symbol;
+        priceElement.textContent = String(tick.ltp).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+        updatedAtElement.textContent = tick.receivedAt
+          ? new Date(tick.receivedAt).toLocaleTimeString()
+          : "—";
+      });
+
+      events.onopen = renderConnection;
+      events.onerror = renderConnection;
+    </script>
+  </body>
+</html>
