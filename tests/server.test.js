@@ -78,7 +78,7 @@ test("streams current status and price to SSE clients", async () => {
   await withServer(createApp({ symbol: "BTCUSD", state }), async (baseUrl) => {
     const controller = new AbortController();
     try {
-      const response = await fetch(`${baseUrl}/events`, { signal: controller.signal });
+      const response = await fetch(`${baseUrl}/api/events`, { signal: controller.signal });
       assert.match(response.headers.get("content-type"), /^text\/event-stream/);
 
       const reader = response.body.getReader();
